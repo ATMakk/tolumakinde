@@ -45,11 +45,7 @@ export function Hero() {
               </span>
 
               <p className="mt-5 font-mono text-xs text-[#9494A0]">
-                {/* NEXT.JS · REACT.JS · NODE.JS · EXPRESS.JS  TYPESCRIPT · JAVASCRIPT(ES6) <br/> 
-                POSTGRESQL · MYSQL · MONGODB · SUPABASE · NEON · PRISMA ORM<br/>
-                TAILWINDCSS · BOOTSTRAP · REDIS · GRAPHQL · RESTFUL API · SOCKET.IO <br />
-                  
-                 · VERCEL · AWS ·  · FIREBASE */}
+                
                 TYPESCRIPT · JAVASCRIPT (ES6+) · NEXT.JS · REACT.JS · NODE.JS  EXPRESS.JS · GRAPHQL · RESTFUL APIs · POSTGRESQL · MYSQL · MONGODB REDIS · PRISMA ORM · TAILWIND CSS · BOOTSTRAP <br/> AWS · VERCEL · FIREBASE · DOCKER · CI/CD · JEST · OAUTH 2.0 · JWT
               </p>
 
