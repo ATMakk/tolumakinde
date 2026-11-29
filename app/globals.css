@@ -1,0 +1,119 @@
+/* @import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: #0a0a0c;
+  color: #f4f4f6;
+}
+
+.project-marquee-viewport {
+  overflow: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.project-marquee-track,
+.project-marquee-group {
+  display: flex;
+  width: max-content;
+}
+
+.project-marquee-track {
+  animation: project-marquee 84s linear infinite;
+}
+
+.project-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.project-marquee-group {
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.project-marquee-card {
+  width: min(84vw, 33rem);
+  flex: 0 0 min(84vw, 33rem);
+  scroll-snap-align: start;
+}
+
+.project-marquee-duplicate {
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .project-marquee-group {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-marquee-card {
+    width: calc((min(100vw, 72rem) - 6rem) / 2);
+    flex-basis: calc((min(100vw, 72rem) - 6rem) / 2);
+  }
+
+}
+
+@keyframes project-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-marquee-track {
+    animation: none !important;
+  }
+
+  .project-marquee-viewport {
+    overflow-x: auto;
+    scrollbar-color: #3f3f46 transparent;
+    scrollbar-width: thin;
+  }
+
+  .project-marquee-duplicate {
+    display: none;
+  }
+}
