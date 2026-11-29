@@ -27,7 +27,7 @@ export function InfiniteProjectCarousel({ projects }: { projects: Project[] }) {
           className="rounded-md border border-[#303039] px-3 py-1.5 font-mono text-[10px] text-[#A1A1AA] transition-colors hover:border-emerald-500/50 hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 motion-reduce:hidden"
           onClick={() => setPaused((wasPaused) => !wasPaused)}
         >
-          {paused ? "RESUME PROJECT SCROLL" : "PAUSE PROJECT SCROLL"}
+          {paused ? "SCROLL PROJECTS" : "PAUSE PROJECTS"}
         </button>
       </div>
       <div
@@ -52,7 +52,7 @@ export function InfiniteProjectCarousel({ projects }: { projects: Project[] }) {
         </div>
       </div>
       <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#71717A]">
-        Project cards scroll continuously. Pause to explore a card.
+        Scroll to explore project cards
       </p>
     </div>
   );

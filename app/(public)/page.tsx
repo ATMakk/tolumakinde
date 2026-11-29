@@ -14,7 +14,7 @@ export default async function HomePage() {
       <Reveal>
         <Hero />
       </Reveal>
-      <Reveal delay={100}>
+      <Reveal delay={1000}>
         <section
           id="work"
           className="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:px-6"
@@ -22,7 +22,7 @@ export default async function HomePage() {
           <div className="rounded-2xl border border-[#222228] bg-[#121216] p-6 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:p-8">
             <div className="max-w-2xl">
               <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-                01 // SELECTED SYSTEMS & ARCHITECTURE
+              SELECTED SYSTEMS & ARCHITECTURE
               </span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl">
                 Production Work & Active Builds
@@ -41,10 +41,10 @@ export default async function HomePage() {
           </div>
         </section>
       </Reveal>
-      <Reveal delay={100}>
+      <Reveal delay={1200}>
         <BlogFeed posts={posts} />
       </Reveal>
-      <Reveal delay={100}>
+      <Reveal delay={1200}>
         <ContactSection />
       </Reveal>
     </>

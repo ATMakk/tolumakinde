@@ -41,18 +41,23 @@ export function Hero() {
 
             <div>
               <span className="inline-flex items-center gap-2 border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-                EXPERIENCED FULL-STACK ENGINEER
+                FULL-STACK SOFTWARE ENGINEER
               </span>
 
               <p className="mt-5 font-mono text-xs text-[#9494A0]">
-                NEXT.JS · REACT.JS · NODE.JS · TYPESCRIPT · POSTGRESQL · MYSQL · MONGODB · SUPABASE · NEON · PRISMA ORM · TAILWINDCSS · VERCEL · AWS · EXPRESS.JS · FIREBASE
+                {/* NEXT.JS · REACT.JS · NODE.JS · EXPRESS.JS  TYPESCRIPT · JAVASCRIPT(ES6) <br/> 
+                POSTGRESQL · MYSQL · MONGODB · SUPABASE · NEON · PRISMA ORM<br/>
+                TAILWINDCSS · BOOTSTRAP · REDIS · GRAPHQL · RESTFUL API · SOCKET.IO <br />
+                  
+                 · VERCEL · AWS ·  · FIREBASE */}
+                TYPESCRIPT · JAVASCRIPT (ES6+) · NEXT.JS · REACT.JS · NODE.JS  EXPRESS.JS · GRAPHQL · RESTFUL APIs · POSTGRESQL · MYSQL · MONGODB REDIS · PRISMA ORM · TAILWIND CSS · BOOTSTRAP <br/> AWS · VERCEL · FIREBASE · DOCKER · CI/CD · JEST · OAUTH 2.0 · JWT
               </p>
 
             </div>
           </div>
 
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-5xl sm:leading-[1.12]">
-            Architecting resilient web applications & scalable digital platforms.
+            Building resilient web applications & scalable digital platforms.
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#9494A0] sm:text-lg">
@@ -73,7 +78,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Career Impact Bento Card */}
+        {/* Right Column: Career Impact Card */}
         <div className="lg:col-span-5">
           <div className="rounded-2xl border border-[#222228] bg-[#121216] p-6 sm:p-7">
             <div className="flex items-center justify-between border-b border-[#1E1E26] pb-4">
@@ -89,7 +94,7 @@ export function Hero() {
                 <p className="mt-1 text-xs text-[#9494A0]">Production Engineering</p>
               </div>
               <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">
-                <p className="font-mono text-2xl font-bold text-emerald-400">6+</p>
+                <p className="font-mono text-2xl font-bold text-emerald-400">26+</p>
                 <p className="mt-1 text-xs text-[#9494A0]">Deployed Platforms</p>
               </div>
               <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">

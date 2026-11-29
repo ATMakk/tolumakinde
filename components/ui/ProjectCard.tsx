@@ -51,7 +51,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           {project.upcoming ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
-              IN DEVELOPMENT // UPCOMING
+              UPCOMING DEVELOPMENT 
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">

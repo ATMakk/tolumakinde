@@ -217,7 +217,7 @@ Developed **ATMak Chat App**, a real-time multi-channel messaging platform enabl
 
   const posts = [
     {
-      title: "Building My Portfolio with a Modern Full-Stack Stack",
+      title: "Building new Portfolio with a Modern Full-Stack Stack",
       slug: "building-my-portfolio-full-stack",
       excerpt:
         "A look at how Next.js, TypeScript, Tailwind CSS, Prisma, and PostgreSQL power my portfolio.",
