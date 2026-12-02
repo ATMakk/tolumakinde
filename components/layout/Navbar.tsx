@@ -101,6 +101,7 @@ function PreviewContent({ item }: { item: NavItem }) {
 export function Navbar({ projects, posts }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobilePreview, setMobilePreview] = useState<string | null>(null);
+  const [desktopPreview, setDesktopPreview] = useState<string | null>(null);
   const navItems = getNavItems(projects, posts);
 
   return (
@@ -117,19 +118,59 @@ export function Navbar({ projects, posts }: NavbarProps) {
           aria-label="Main navigation"
           className="hidden items-center gap-5 font-mono text-xs text-[#9494A0] md:flex lg:gap-8"
         >
-          {navItems.map((item) => (
-            <div key={item.label} className="group relative">
-              <Link
-                href={item.href}
-                className="whitespace-nowrap transition-colors hover:text-[#F4F4F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+          {navItems.map((item) => {
+            const isOpen = desktopPreview === item.label;
+
+            return (
+              <div
+                key={item.label}
+                className="relative"
+                onPointerEnter={() => setDesktopPreview(item.label)}
+                onPointerLeave={() =>
+                  setDesktopPreview((open) =>
+                    open === item.label ? null : open
+                  )
+                }
+                onFocus={() => setDesktopPreview(item.label)}
+                onBlur={(event) => {
+                  const nextTarget = event.relatedTarget;
+                  if (
+                    !(nextTarget instanceof Node) ||
+                    !event.currentTarget.contains(nextTarget)
+                  ) {
+                    setDesktopPreview((open) =>
+                      open === item.label ? null : open
+                    );
+                  }
+                }}
               >
-                {item.label}
-              </Link>
-              <div className="pointer-events-none invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 opacity-0 transition duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
-                <PreviewContent item={item} />
+                <Link
+                  href={item.href}
+                  aria-expanded={isOpen}
+                  aria-controls={`desktop-preview-${item.label.toLowerCase()}`}
+                  className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-[#F4F4F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+                >
+                  {item.label}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </Link>
+                <div
+                  id={`desktop-preview-${item.label.toLowerCase()}`}
+                  className={`absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 transition-opacity duration-100 ${
+                    isOpen
+                      ? "pointer-events-auto visible opacity-100"
+                      : "pointer-events-none invisible opacity-0"
+                  }`}
+                >
+                  <PreviewContent item={item} />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">

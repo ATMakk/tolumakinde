@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getPublishedPosts } from "@/lib/queries";
 import { calculateReadTime, formatDate } from "@/lib/utils";
-import { BlogImagePlaceholder } from "@/components/ui/BlogImagePlaceholder";
+import { BlogCoverImage } from "@/components/ui/BlogCoverImage";
 
 export default async function BlogArchivePage() {
   const posts = await getPublishedPosts();
@@ -38,15 +38,15 @@ export default async function BlogArchivePage() {
           {posts.map((post) => (
             <article
               key={post.id}
-              className="flex w-[min(84vw,22rem)] shrink-0 snap-start flex-col rounded-2xl border border-[#222228] bg-[#121216] p-4 transition-colors hover:border-[#353540] hover:bg-[#16161C] sm:w-[24rem] sm:p-5"
+              className="flex w-[min(84vw,22rem)] shrink-0 snap-start flex-col rounded-2xl border border-[#222228] bg-[#121216] p-4 transition-colors duration-200 motion-safe:transition-all motion-safe:duration-300 hover:border-emerald-500/40 hover:bg-[#16161C] motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-safe:hover:shadow-emerald-500/10 sm:w-[24rem] sm:p-5"
             >
-              <BlogImagePlaceholder title={post.title} />
+              <BlogCoverImage slug={post.slug} title={post.title} />
               <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#9494A0] sm:text-xs">
                 <span>{formatDate(post.publishedAt)}</span>
                 <span aria-hidden="true">·</span>
                 <span>{calculateReadTime(post.content)}</span>
                 <span aria-hidden="true">·</span>
-                <span>{post.views} VIEWS</span>
+                <span>{post.views}VIEWS</span>
               </div>
               <Link href={`/blog/${post.slug}`} className="group mt-3 flex-1">
                 <h2 className="text-lg font-semibold leading-snug text-[#F4F4F6] transition-colors group-hover:text-emerald-400">

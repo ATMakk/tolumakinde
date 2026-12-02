@@ -22,7 +22,7 @@ export function AdminPostForm() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="block font-mono text-xs text-[#9494A0]">ADMIN PASSWORD *</label>
+          <label className="block font-mono text-xs text-[#9494A0]">ADMIN PASSWORD</label>
           <input
             type="password"
             name="password"
@@ -44,7 +44,7 @@ export function AdminPostForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#9494A0]">TITLE *</label>
+        <label className="block font-mono text-xs text-[#9494A0]">TITLE</label>
         <input
           type="text"
           name="title"
@@ -54,7 +54,7 @@ export function AdminPostForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#9494A0]">SHORT EXCERPT *</label>
+        <label className="block font-mono text-xs text-[#9494A0]">SHORT EXCERPT </label>
         <input
           type="text"
           name="excerpt"
@@ -64,7 +64,7 @@ export function AdminPostForm() {
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#9494A0]">CONTENT *</label>
+        <label className="block font-mono text-xs text-[#9494A0]">CONTENT</label>
         <textarea
           name="content"
           rows={6}

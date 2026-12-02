@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getPostBySlug } from "@/lib/queries";
 import { calculateReadTime, formatDate } from "@/lib/utils";
-import { BlogImagePlaceholder } from "@/components/ui/BlogImagePlaceholder";
+import { BlogCoverImage } from "@/components/ui/BlogCoverImage";
 import { PostViewTracker } from "@/components/sections/PostViewTracker";
 
 export const instant = false;
@@ -30,7 +30,7 @@ export default async function BlogPostPage({
       </Link>
 
       <header className="mt-6">
-        <BlogImagePlaceholder title={post.title} />
+        <BlogCoverImage slug={post.slug} title={post.title} />
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#9494A0]">
           <span>{formatDate(post.publishedAt)}</span>
           <span>·</span>

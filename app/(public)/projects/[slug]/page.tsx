@@ -28,7 +28,7 @@ export default async function ProjectDetailPage({
 
       <div className="mt-6">
         <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-          {project.upcoming ? "IN DEVELOPMENT // UPCOMING" : "PRODUCTION CASE STUDY"}
+          {project.upcoming ? "UPCOMING DEVELOPMENT" : "PRODUCTION CASE STUDY"}
         </span>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-4xl">
           {project.title}

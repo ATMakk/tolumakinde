@@ -15,8 +15,8 @@ export default async function PublicLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar
-        projects={projects.map(({ title, slug }) => ({ title, slug }))}
-        posts={posts.map(({ title, slug }) => ({ title, slug }))}
+        projects={projects.map(({ title, slug }: { title: string; slug: string }) => ({title, slug }))}
+        posts={posts.map(({ title, slug }: { title: string; slug: string }) => ({title, slug }))}
       />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -1,9 +1,13 @@
+
+
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  
 }
 
 model Project {
@@ -35,7 +39,6 @@ model Post {
   views       Int       @default(0)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
-  comment     String    @updatedAt
 }
 
 model ContactMessage {

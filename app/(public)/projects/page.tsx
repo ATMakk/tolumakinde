@@ -23,15 +23,15 @@ export default async function ProjectsPage() {
           Production Work & Active Builds
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-[#9494A0] sm:text-base">
-          Explore the complete project collection. The cards scroll continuously;
-          pause or resume them whenever you like.
+          Explore the complete project collection.
+        
         </p>
       </header>
 
       {projects.length === 0 ? (
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 font-mono text-sm text-amber-300">
-            No projects are available yet. Seed the portfolio database to display the project collection.
+            Error in connection. See the portfolio database to display the project collection.
           </div>
         </div>
       ) : (

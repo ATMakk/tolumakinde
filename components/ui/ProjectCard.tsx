@@ -4,11 +4,20 @@ import {
   ArrowUpRight,
   ExternalLink,
   GitBranch,
-  Image as ImageIcon,
   Sparkles,
 } from "lucide-react";
-import type { Project } from "@prisma/client";
+import type { Project } from "@/app/generated/prisma/client";
 import { TechBadge } from "./TechBadge";
+
+const PROJECT_COVER_IMAGES: Record<string, string> = {
+  "swiftcare-pharmacy-inventory": "/images/swiftcare pharma-2.webp",
+  "pearl-banking-app": "/images/Pearl%20bank%20images.jpg",
+  "royal-blizz-ecommerce": "/images/Royal%20a50a13168411771.644ea2a6b2810.jpg",
+  "the-holocene-news-desk": "/images/holocene.jpg",
+  "lead-superstore-delivery": "/images/Lead%20images.jpg",
+  "atmak-chat-app": "/images/chatapppp.webp",
+  "omni-mart-marketplace": "/images/Omini%20images.jpg",
+};
 
 interface ProjectCardProps {
   project: Project;
@@ -16,34 +25,25 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, featured = false }: ProjectCardProps) {
+  const imageUrl = PROJECT_COVER_IMAGES[project.slug] || project.imageUrl;
+
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between rounded-2xl border border-[#222228] bg-[#121216] p-6 transition-all duration-200 hover:border-[#353540] hover:bg-[#15151A] ${
+      className={`group relative flex h-full flex-col justify-between rounded-2xl border border-[#222228] bg-[#121216] p-6 transition-colors duration-200 motion-safe:transition-all motion-safe:duration-300 hover:border-emerald-500/40 hover:bg-[#15151A] motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-safe:hover:shadow-emerald-500/10 ${
         featured ? "lg:p-8" : ""
       }`}
     >
       <div>
         <div className="relative mb-5 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-xl border border-[#24242C] bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.12),_transparent_60%),linear-gradient(135deg,_#1A1A21,_#101014)]">
-          {project.imageUrl ? (
+          {imageUrl && (
             <Image
-              src={project.imageUrl}
+              src={imageUrl}
               alt={`${project.title} project preview`}
               fill
               unoptimized
               sizes="(min-width: 1024px) 45vw, 88vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
             />
-          ) : (
-            <div
-              aria-label={`${project.title} image placeholder`}
-              className="flex flex-col items-center gap-2 text-[#71717A]"
-              role="img"
-            >
-              <ImageIcon aria-hidden="true" className="h-8 w-8" strokeWidth={1.25} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
-                Project preview
-              </span>
-            </div>
           )}
         </div>
 

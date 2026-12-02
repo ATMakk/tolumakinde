@@ -30,12 +30,12 @@ export default function AboutPage() {
           A LITTLE ABOUT ME
         </span>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#F4F4F6] sm:text-6xl">
-          I build software that makes complex things feel simple.
+          I build software that makes complex things feel simple and easy to use.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-[#A1A1AA] sm:text-lg">
-          I&apos;m Tolu Makinde, a full-stack software engineer with around a
-          decade of experience creating web applications and digital platforms.
-          My work spans retail banking, e-commerce, real-time messaging, and
+          I&apos;m Tolu Makinde, a full-stack software engineer with 5+ years of experience creating web applications and digital platforms.
+          I specialize in building scalable, responsive, andmaintainable applications that deliver real value to users.
+          My work experience spans News blog, Banking/fintech, e-commerce, real-time messaging app, Booking, and
           healthcare inventory.
         </p>
       </header>
@@ -69,13 +69,13 @@ export default function AboutPage() {
               WHAT I BRING
             </span>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl">
-              Thoughtful engineering, from first idea to launch.
+              Thoughtful engineering, from first idea to development, to deployment, and continuous feedback.
             </h2>
             <p className="mt-4 text-sm leading-6 text-[#A1A1AA]">
               I work across product thinking, architecture, implementation, and
               delivery. My toolkit includes React, Next.js, TypeScript, Node.js,
-              Prisma, PostgreSQL, and cloud services—chosen to fit the problem,
-              not the other way around.
+              Prisma, PostgreSQL, MongoDB, Firebase, Deployment, Hosting, and cloud services—chosen to fit the specific problem.
+              
             </p>
           </div>
           <Link

@@ -68,8 +68,8 @@ body {
 }
 
 .project-marquee-card {
-  width: min(84vw, 33rem);
-  flex: 0 0 min(84vw, 33rem);
+  width: min(80vw, 22rem);
+  flex: 0 0 min(80vw, 22rem);
   scroll-snap-align: start;
 }
 
@@ -82,14 +82,18 @@ body {
     gap: 1.5rem;
     padding-right: 1.5rem;
   }
+
+  .project-marquee-card {
+    width: calc((min(100vw, 72rem) - 5.5rem) / 2);
+    flex-basis: calc((min(100vw, 72rem) - 5.5rem) / 2);
+  }
 }
 
 @media (min-width: 1024px) {
   .project-marquee-card {
-    width: calc((min(100vw, 72rem) - 6rem) / 2);
-    flex-basis: calc((min(100vw, 72rem) - 6rem) / 2);
+    width: calc((min(100vw, 72rem) - 7.5rem) / 3);
+    flex-basis: calc((min(100vw, 72rem) - 7.5rem) / 3);
   }
-
 }
 
 @keyframes project-marquee {
@@ -104,7 +108,15 @@ body {
   }
 
   .project-marquee-track {
-    animation: none !important;
+    animation: none;
+  }
+
+  .project-marquee-track.is-playing {
+    animation: project-marquee 84s linear infinite;
+  }
+
+  .project-marquee-track.is-playing.is-paused {
+    animation-play-state: paused;
   }
 
   .project-marquee-viewport {
@@ -113,7 +125,11 @@ body {
     scrollbar-width: thin;
   }
 
-  .project-marquee-duplicate {
+  .project-marquee-viewport.is-reduced-motion .project-marquee-duplicate {
     display: none;
+  }
+
+  .project-marquee-viewport:not(.is-reduced-motion) {
+    overflow: hidden;
   }
 }
