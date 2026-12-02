@@ -6,27 +6,44 @@ import { logResumeDownload } from "@/actions/resume";
 interface ResumeButtonProps {
   source: string;
   variant?: "primary" | "outline";
+  compactOnMobile?: boolean;
 }
 
-export function ResumeButton({ source, variant = "primary" }: ResumeButtonProps) {
+export function ResumeButton({
+  source,
+  variant = "primary",
+  compactOnMobile = false,
+}: ResumeButtonProps) {
   const handleDownload = async () => {
     await logResumeDownload(source);
   };
 
   const styles =
     variant === "primary"
-      ? "bg-[#F4F4F6] text-[#0A0A0C] hover:bg-white font-medium"
-      : "border border-[#27272F] bg-[#121216] text-[#F4F4F6] hover:border-[#3F3F4B] hover:bg-[#18181E]";
+      ? "bg-contrast-bg text-contrast-fg hover:bg-contrast-hover font-medium"
+      : "border border-line-strong bg-surface text-ink shadow-[var(--shadow-card)] hover:border-accent hover:bg-accent hover:text-accent-fg hover:shadow-[var(--shadow-card-hover)] dark:hover:bg-surface-hover dark:hover:text-ink dark:hover:border-ink-subtle";
+
+  const sizing = compactOnMobile
+    ? "px-2.5 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm"
+    : "px-4 py-2.5 text-sm";
 
   return (
     <a
       href="/resumee.pdf"
       download="Senior_FullStack_Engineer_Resume.pdf"
       onClick={handleDownload}
-      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm transition-all ${styles}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg transition-all duration-200 sm:gap-2 ${sizing} ${styles}`}
     >
       <Download className="h-4 w-4" />
-      <span>Download CV</span>
+      <span>
+        {compactOnMobile ? (
+          <>
+            <span className="hidden min-[380px]:inline">Download </span>CV
+          </>
+        ) : (
+          "Download CV"
+        )}
+      </span>
     </a>
   );
 }

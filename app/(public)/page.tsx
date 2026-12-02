@@ -11,29 +11,27 @@ export default async function HomePage() {
 
   return (
     <>
+      <Hero />
       <Reveal>
-        <Hero />
-      </Reveal>
-      <Reveal delay={1000}>
         <section
           id="work"
-          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:px-6"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16"
         >
-          <div className="rounded-2xl border border-[#222228] bg-[#121216] p-6 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:p-8">
+          <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:flex sm:items-end sm:justify-between sm:gap-8 sm:p-8">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-              SELECTED SYSTEMS & ARCHITECTURE
+              <span className="font-mono text-xs uppercase tracking-wider text-accent-text">
+                SELECTED SYSTEMS & ARCHITECTURE
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 Production Work & Active Builds
               </h2>
-              <p className="mt-3 text-sm leading-6 text-[#9494A0]">
+              <p className="mt-3 text-sm leading-6 text-ink-muted">
                 Browse the complete collection of production projects and active builds.
               </p>
             </div>
             <Link
               href="/projects"
-              className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-[#0A0A0C] transition-colors hover:bg-emerald-400 sm:mt-0"
+              className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-all duration-200 hover:bg-accent-hover hover:shadow-[var(--shadow-card-hover)] sm:mt-0"
             >
               View all projects
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -41,10 +39,10 @@ export default async function HomePage() {
           </div>
         </section>
       </Reveal>
-      <Reveal delay={1200}>
+      <Reveal>
         <BlogFeed posts={posts} />
       </Reveal>
-      <Reveal delay={1200}>
+      <Reveal>
         <ContactSection />
       </Reveal>
     </>

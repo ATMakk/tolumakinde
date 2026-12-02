@@ -21,7 +21,7 @@ export function BlogCoverImage({
 
   return (
     <div
-      className={`group relative aspect-[16/9] overflow-hidden rounded-xl border border-[#24242C] bg-[#121216] ${className}`}
+      className={`group relative aspect-[16/9] overflow-hidden rounded-xl border border-line-subtle bg-surface ${className}`}
     >
       <Image
         src={imageUrl}

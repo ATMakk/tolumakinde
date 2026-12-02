@@ -17,33 +17,33 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-14">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-2 font-mono text-xs text-[#9494A0] hover:text-[#F4F4F6]"
+        className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>BACK TO PROJECTS</span>
       </Link>
 
       <div className="mt-6">
-        <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent-text">
           {project.upcoming ? "UPCOMING DEVELOPMENT" : "PRODUCTION CASE STUDY"}
         </span>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-4xl">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
           {project.title}
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#9494A0]">
+        <p className="mt-4 text-base leading-relaxed text-ink-muted">
           {project.summary}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-[#0A0A0C] hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition-all duration-200 hover:bg-accent-hover hover:shadow-[var(--shadow-card-hover)]"
             >
               <ExternalLink className="h-4 w-4" />
               <span>Live Application</span>
@@ -54,7 +54,7 @@ export default async function ProjectDetailPage({
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#27272F] bg-[#121216] px-4 py-2 text-sm text-[#F4F4F6] hover:border-[#3F3F4B]"
+              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm text-ink shadow-[var(--shadow-card)] transition-colors hover:border-accent hover:text-accent-text"
             >
               <GitBranch className="h-4 w-4" />
               <span>Source Repository</span>
@@ -69,7 +69,7 @@ export default async function ProjectDetailPage({
         </div>
       </div>
 
-      <div className="mt-10 whitespace-pre-line rounded-2xl border border-[#222228] bg-[#121216] p-6 text-sm leading-relaxed text-[#D4D4D8] sm:p-8 sm:text-base">
+      <div className="mt-10 whitespace-pre-line rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-ink-secondary shadow-[var(--shadow-card)] sm:p-8 sm:text-base">
         {project.description}
       </div>
     </article>

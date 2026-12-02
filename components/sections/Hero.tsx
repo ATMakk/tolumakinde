@@ -10,14 +10,17 @@ export function Hero() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section id="home" className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+    <section
+      id="home"
+      className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:pt-20"
+    >
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Portrait + Executive Intro */}
         <div className="lg:col-span-7">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
             {/* Circular Developer Portrait */}
             <div className="relative shrink-0">
-              <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-[#2A2A34] bg-[#14141A] p-1 shadow-xl sm:h-28 sm:w-28">
+              <div className="h-22 w-22 overflow-hidden rounded-full border-2 border-line-strong bg-surface p-1 shadow-[var(--shadow-card)] sm:h-28 sm:w-28">
                 {!imgError ? (
                   <Image
                     src="/images/avatar.jpg"
@@ -28,44 +31,45 @@ export function Hero() {
                     className="h-full w-full rounded-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center rounded-full bg-[#191922] text-emerald-400">
+                  <div className="flex h-full w-full items-center justify-center rounded-full bg-badge text-accent-text">
                     <Code2 className="h-10 w-10" />
                   </div>
                 )}
               </div>
               <span
                 title="Available for Senior / Staff Engineering Roles"
-                className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-[#0A0A0C] bg-emerald-400"
+                className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-page bg-status-ok"
               />
             </div>
 
-            <div>
-              <span className="inline-flex items-center gap-2 border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-2 rounded-md border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-medium text-accent-text">
                 FULL-STACK SOFTWARE ENGINEER
               </span>
 
-              <p className="mt-5 font-mono text-xs text-[#9494A0]">
-                
-                TYPESCRIPT · JAVASCRIPT (ES6+) · NEXT.JS · REACT.JS · NODE.JS  EXPRESS.JS · GRAPHQL · RESTFUL APIs · POSTGRESQL · MYSQL · MONGODB REDIS · PRISMA ORM · TAILWIND CSS · BOOTSTRAP <br/> AWS · VERCEL · FIREBASE · DOCKER · CI/CD · JEST · OAUTH 2.0 · JWT
+              <p className="mt-4 break-words font-mono text-xs leading-relaxed text-ink-muted sm:mt-5">
+                TYPESCRIPT · JAVASCRIPT (ES6+) · NEXT.JS · REACT.JS · NODE.JS · EXPRESS.JS ·
+                GRAPHQL · RESTFUL APIs · POSTGRESQL · MYSQL · MONGODB · REDIS · PRISMA ORM ·
+                TAILWIND CSS · BOOTSTRAP · AWS · VERCEL · FIREBASE · DOCKER · CI/CD · JEST ·
+                OAUTH 2.0 · JWT
               </p>
-
             </div>
           </div>
 
-          <h1 className="mt-6 text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-5xl sm:leading-[1.12]">
+          <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
             Building resilient web applications & scalable digital platforms.
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#9494A0] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:mt-5 sm:text-lg">
             About a decade of production experience designing secure retail banking systems,
             multi-vendor e-commerce marketplaces, real-time messaging platforms, and modern
             healthcare inventory software.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
             <Link
               href="#work"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-[#0A0A0C] transition-colors hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition-all duration-200 hover:bg-accent-hover hover:shadow-[var(--shadow-card-hover)]"
             >
               <span>Explore Case Studies</span>
               <ArrowRight className="h-4 w-4" />
@@ -76,30 +80,32 @@ export function Hero() {
 
         {/* Right Column: Career Impact Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-[#222228] bg-[#121216] p-6 sm:p-7">
-            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#9494A0]">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-7">
+            <div className="flex items-center justify-between border-b border-line-subtle pb-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                 CAREER IMPACT
               </span>
-              <span className="font-mono text-xs text-emerald-400">● VERIFIED</span>
+              <span className="font-mono text-xs font-medium text-status-ok">
+                ● VERIFIED
+              </span>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-4">
-              <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">
-                <p className="font-mono text-2xl font-bold text-[#F4F4F6]">5+ YRS</p>
-                <p className="mt-1 text-xs text-[#9494A0]">Production Engineering</p>
+            <div className="mt-5 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+              <div className="rounded-xl border border-line-subtle bg-inset p-3.5 sm:p-4">
+                <p className="font-mono text-xl font-bold text-ink sm:text-2xl">5+ YRS</p>
+                <p className="mt-1 text-xs text-ink-muted">Production Engineering</p>
               </div>
-              <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">
-                <p className="font-mono text-2xl font-bold text-emerald-400">26+</p>
-                <p className="mt-1 text-xs text-[#9494A0]">Deployed Platforms</p>
+              <div className="rounded-xl border border-line-subtle bg-inset p-3.5 sm:p-4">
+                <p className="font-mono text-xl font-bold text-accent-text sm:text-2xl">26+</p>
+                <p className="mt-1 text-xs text-ink-muted">Deployed Platforms</p>
               </div>
-              <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">
-                <p className="font-mono text-2xl font-bold text-[#F4F4F6]">END-TO-END</p>
-                <p className="mt-1 text-xs text-[#9494A0]">Frontend to DB Design</p>
+              <div className="rounded-xl border border-line-subtle bg-inset p-3.5 sm:p-4">
+                <p className="font-mono text-xl font-bold text-ink sm:text-2xl">END-TO-END</p>
+                <p className="mt-1 text-xs text-ink-muted">Frontend to DB Design</p>
               </div>
-              <div className="rounded-xl border border-[#1E1E26] bg-[#0E0E12] p-4">
-                <p className="font-mono text-2xl font-bold text-amber-300">ACTIVE</p>
-                <p className="mt-1 text-xs text-[#9494A0]">Building SwiftCare Rx</p>
+              <div className="rounded-xl border border-line-subtle bg-inset p-3.5 sm:p-4">
+                <p className="font-mono text-xl font-bold text-warn-text sm:text-2xl">ACTIVE</p>
+                <p className="mt-1 text-xs text-ink-muted">Building SwiftCare Rx</p>
               </div>
             </div>
           </div>
