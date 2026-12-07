@@ -13,9 +13,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Senior Full-Stack Software Engineer — Portfolio",
+  title: "Tolu Makinde | Full-Stack Software Engineer",
   description:
-    "10+ years architecting production web applications, fintech systems, e-commerce marketplaces, and real-time platforms.",
+    "5+ yearsarchitecting scalable full-stack applications, enterprise fintech systems, e-commerce platforms, and real-time solutions.",
 };
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var theme=(t==="light"||t==="dark")?t:"dark";var el=document.documentElement;el.setAttribute("data-theme",theme);el.style.colorScheme=theme;}catch(e){}})();`;
